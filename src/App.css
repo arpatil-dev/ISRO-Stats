@@ -1,0 +1,158 @@
+/* Space-themed Background */
+.bg-space {
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  position: relative;
+}
+
+/* Static Starfield - No Animation for Smooth Experience */
+.stars,
+.stars2,
+.stars3 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Layer 1: Small bright stars */
+.stars {
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 60% 70%, white, transparent),
+    radial-gradient(1px 1px at 50% 50%, white, transparent),
+    radial-gradient(1px 1px at 80% 10%, white, transparent),
+    radial-gradient(2px 2px at 90% 60%, white, transparent),
+    radial-gradient(1px 1px at 33% 80%, white, transparent),
+    radial-gradient(1px 1px at 15% 90%, white, transparent);
+  background-size: 200% 200%, 200% 200%, 300% 300%, 250% 250%, 200% 200%, 280% 280%, 220% 220%;
+  background-position: 0 0, 40px 60px, 130px 270px, 70px 100px, 150px 50px, 90px 200px, 180px 150px;
+  animation: twinkle 4s ease-in-out infinite;
+  opacity: 0.8;
+  z-index: 0;
+}
+
+/* Layer 2: Medium stars */
+.stars2 {
+  background-image: 
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 75% 30%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 22% 85%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 50% 10%, rgba(255,255,255,0.5), transparent);
+  background-size: 250% 250%, 200% 200%, 150% 150%, 300% 300%, 200% 200%, 180% 180%;
+  background-position: 30px 40px, 100px 150px, 180px 80px, 50px 180px, 140px 120px, 200px 200px;
+  animation: twinkle 5s ease-in-out infinite 1s;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+/* Layer 3: Large distant stars */
+.stars3 {
+  background-image: 
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 2px at 70% 20%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 55% 90%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 90% 45%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 2px at 15% 50%, rgba(255,255,255,0.3), transparent);
+  background-size: 280% 280%, 220% 220%, 300% 300%, 240% 240%, 200% 200%;
+  background-position: 60px 90px, 150px 30px, 90px 160px, 170px 110px, 40px 130px;
+  animation: twinkle 6s ease-in-out infinite 2s;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+/* Subtle twinkling effect */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Gradient Animation */
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 3s ease infinite;
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #818cf8, #a78bfa);
+}
+
+/* Card hover effects */
+.group:hover {
+  transform: translateY(-4px);
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse glow effect */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+  }
+}
+
+/* Modal animations */
+@keyframes modal-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-appear {
+  animation: modal-appear 0.3s ease-out forwards;
+}
